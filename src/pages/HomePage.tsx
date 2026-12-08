@@ -235,6 +235,14 @@ export function HomePage() {
             <Link className="btn btn--primary" to="/buy">
               Перейти к покупке
             </Link>
+            <a
+              className="btn"
+              href={contacts.channel || contacts.telegramUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {contacts.channel ? 'Наш канал в Telegram' : `Telegram ${contacts.telegram}`}
+            </a>
             <a className="btn" href={`mailto:${contacts.email}?subject=${encodeURIComponent(site.title)}`}>
               Написать на e-mail
             </a>

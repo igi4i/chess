@@ -116,6 +116,20 @@ export function Layout() {
                   Telegram {contacts.telegram}
                 </a>
               </li>
+              {contacts.channel && (
+                <li>
+                  <a href={contacts.channel} target="_blank" rel="noreferrer">
+                    Канал с новостями
+                  </a>
+                </li>
+              )}
+              {contacts.chat && (
+                <li>
+                  <a href={contacts.chat} target="_blank" rel="noreferrer">
+                    Группа для обсуждений
+                  </a>
+                </li>
+              )}
             </ul>
           </div>
         </div>

@@ -18,6 +18,8 @@
 
 import { chromium } from 'playwright'
 import { mkdir, readFile } from 'node:fs/promises'
+import { existsSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { Chess } from 'chess.js'
 
 const BASE_URL = process.env.BASE_URL ?? 'http://localhost:4173'
@@ -321,6 +323,50 @@ async function main() {
   const bridgeHint = await page.getByText('engine:bridge', { exact: false }).count()
   record('Инструкция по подключению движка есть', bridgeHint > 0)
   await page.screenshot({ path: `${SHOTS}/10-my-engines.png`, fullPage: true })
+
+  /* ------------------- Контакты и превью ссылки -------------------------- */
+  await page.goto(`${BASE_URL}/#/contacts`, { waitUntil: 'domcontentloaded' })
+  await page.waitForSelector('.panel', { timeout: 15000 })
+  const telegramLinks = await page.locator('a[href*="t.me"]').count()
+  record('На странице контактов есть Telegram', telegramLinks >= 1, `${telegramLinks} ссылок`)
+
+  const communityBlocks = await page.getByText('Сообщество в Telegram').count()
+  record('Блок сообщества отрисован', communityBlocks > 0)
+
+  /*
+   * Превью ссылки. Telegram и WhatsApp берут картинку из og:image —
+   * если файл недоступен, в чате будет пустая карточка вместо превью.
+   *
+   * og:image всегда абсолютный (требование мессенджеров), поэтому локально
+   * он указывает на продакшен-домен. Чтобы проверка была осмысленной в обоих
+   * случаях, локально сверяем наличие файла в репозитории, а на боевом
+   * адресе — реальную доступность по сети.
+   */
+  const ogImage = await page.locator('meta[property="og:image"]').getAttribute('content')
+  const isLocalRun = /localhost|127\.0\.0\.1/.test(BASE_URL)
+
+  let ogOk = false
+  let ogDetail = 'нет тега og:image'
+
+  if (ogImage) {
+    const fileName = ogImage.split('/').pop() ?? ''
+    if (isLocalRun) {
+      ogOk = existsSync(resolve('public/brand', fileName))
+      ogDetail = ogOk ? `файл public/brand/${fileName} на месте` : `нет файла public/brand/${fileName}`
+    } else {
+      try {
+        const response = await page.request.get(ogImage)
+        ogOk = response.status() === 200
+        ogDetail = `${fileName} — HTTP ${response.status()}`
+      } catch (error) {
+        ogDetail = `${fileName} — ${error instanceof Error ? error.message : 'ошибка запроса'}`
+      }
+    }
+  }
+
+  record('Превью ссылки для Telegram готово', ogOk, ogDetail)
+
+  await page.screenshot({ path: `${SHOTS}/12-contacts.png`, fullPage: true })
 
   /* ------------------------- Мобильная вёрстка --------------------------- */
   await page.setViewportSize({ width: 390, height: 844 })

@@ -82,7 +82,75 @@ export function ContactsPage() {
         </div>
       </div>
 
-      <section className="section" style={{ marginTop: 40 }}>
+      <section className="section">
+        <h2>Сообщество в Telegram</h2>
+        <div className="grid grid--2">
+          <div className="panel">
+            <h3 style={{ marginTop: 0 }}>Канал с новостями</h3>
+            {contacts.channel ? (
+              <>
+                <p className="muted">
+                  Обновления тренажёров, видеоразборы и партии матчей на первенство мира. Пишем
+                  редко и по делу — 1–2 раза в неделю.
+                </p>
+                <a
+                  className="btn btn--primary"
+                  href={contacts.channel}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Подписаться на канал
+                </a>
+              </>
+            ) : (
+              <>
+                <p className="muted">
+                  Пока новости и анонсы выходят в личном Telegram автора — там же можно задать
+                  вопрос по тренажёрам.
+                </p>
+                <a
+                  className="btn btn--primary"
+                  href={contacts.telegramUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Telegram {contacts.telegram}
+                </a>
+              </>
+            )}
+          </div>
+
+          <div className="panel">
+            <h3 style={{ marginTop: 0 }}>Группа для обсуждений</h3>
+            {contacts.chat ? (
+              <>
+                <p className="muted">
+                  Вопросы по установке, разбор своих партий, обмен опытом. Отвечаю лично, помогаю
+                  разобраться.
+                </p>
+                <a className="btn" href={contacts.chat} target="_blank" rel="noreferrer">
+                  Открыть группу
+                </a>
+              </>
+            ) : (
+              <>
+                <p className="muted">
+                  Место для разбора партий и вопросов готовится. А пока — напишите напрямую: разберу
+                  вашу партию и подскажу, с чего продолжить.
+                </p>
+                <a
+                  className="btn"
+                  href={`mailto:${contacts.email}?subject=${encodeURIComponent('Вопрос по тренажёру')}`}
+                >
+                  Написать на e-mail
+                </a>
+              </>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
         <h2>Частые вопросы</h2>
         <div className="grid grid--2">
           <div>

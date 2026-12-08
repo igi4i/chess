@@ -15,14 +15,34 @@ export const site = {
 
 /**
  * Контакты для личной покупки и вопросов.
+ *
  * TODO(заказчик): проверить актуальность перед публикацией.
+ *
+ * Поля channel и chat пока пустые — сайт их просто не показывает, битых
+ * ссылок нет. Как только создадите канал и группу в Telegram, впишите адреса
+ * вида 'https://t.me/имя' и выполните npm run deploy.
+ * Готовые тексты для канала — в data/telegram/README.md.
  */
 export const contacts = {
   email: 'vasily.naumik@gmail.com',
+
+  /** Личный аккаунт автора — для покупки и вопросов напрямую. */
   telegram: '@edeonshashki',
   telegramUrl: 'https://t.me/edeonshashki',
+
+  /** Канал с новостями и разборами. Пусто — блок скрыт. */
+  channel: '',
+  channelLabel: '@edeon_chess',
+
+  /** Группа для обсуждений. Пусто — блок скрыт. */
+  chat: '',
+  chatLabel: '@edeon_chess_chat',
+
   emailSubject: 'Покупка шахматного тренажёра',
 } as const
+
+/** Показывать ли блоки сообщества (канал и группа заведены). */
+export const hasCommunity = contacts.channel.length > 0 || contacts.chat.length > 0
 
 /**
  * Режим оплаты.
