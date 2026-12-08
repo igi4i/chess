@@ -12,6 +12,7 @@
     "fetch:wch": "node scripts/fetch-wch.mjs",
     "verify:wch": "node scripts/verify-wch.mjs",
     "test:smoke": "node scripts/smoke-test.mjs",
+    "deploy": "node scripts/deploy-pages.mjs",
     "engine:bridge": "node tools/uci-bridge.mjs"
   },
   "dependencies": {
