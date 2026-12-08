@@ -3,7 +3,32 @@ import { Chess, type Square } from 'chess.js'
 
 const FILES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'] as const
 
-/** Заполненные глифы для обоих цветов — форму задаёт один набор, цвет — CSS. */
+/**
+ * Фигуры — векторные SVG (набор Cburnett, как на Lichess).
+ * Лежат в public/pieces, лицензия рядом в LICENSE.txt.
+ *
+ * Запасной вариант: если изображение не загрузилось (нет файла, нет сети),
+ * рисуем Unicode-символ, чтобы доска не осталась пустой.
+ */
+const PIECE_FILES: Record<'w' | 'b', Record<string, string>> = {
+  w: {
+    k: 'king-white',
+    q: 'queen-white',
+    r: 'rook-white',
+    b: 'bishop-white',
+    n: 'knight-white',
+    p: 'pawn-white',
+  },
+  b: {
+    k: 'king-black',
+    q: 'queen-black',
+    r: 'rook-black',
+    b: 'bishop-black',
+    n: 'knight-black',
+    p: 'pawn-black',
+  },
+}
+
 const GLYPHS: Record<string, string> = {
   k: '♚',
   q: '♛',
@@ -12,6 +37,9 @@ const GLYPHS: Record<string, string> = {
   n: '♞',
   p: '♟',
 }
+
+/** BASE_URL учитывает размещение в подкаталоге (GitHub Pages и подобные). */
+const ASSET_BASE = import.meta.env.BASE_URL
 
 export interface BoardMove {
   from: string
@@ -35,6 +63,38 @@ interface ChessBoardProps {
 function squareName(fileIndex: number, rank: number): Square {
   const file = FILES[fileIndex]
   return `${file}${rank}` as Square
+}
+
+/** Одна фигура: SVG, либо Unicode-символ, если картинка недоступна. */
+function PieceView({
+  color,
+  type,
+  className = '',
+}: {
+  color: 'w' | 'b'
+  type: string
+  className?: string
+}) {
+  const [failed, setFailed] = useState(false)
+  const file = PIECE_FILES[color]?.[type]
+
+  if (!file || failed) {
+    return (
+      <span className={`piece piece--glyph piece--${color} ${className}`} aria-hidden="true">
+        {GLYPHS[type]}
+      </span>
+    )
+  }
+
+  return (
+    <img
+      className={`piece piece--img ${className}`}
+      src={`${ASSET_BASE}pieces/${file}.svg`}
+      alt=""
+      draggable={false}
+      onError={() => setFailed(true)}
+    />
+  )
 }
 
 export function ChessBoard({
@@ -62,7 +122,6 @@ export function ChessBoard({
   }, [fen])
 
   const board = useMemo(() => chess.board(), [chess])
-
   const turn = chess.turn()
 
   /** Куда может пойти фигура с выбранного поля. */
@@ -213,9 +272,7 @@ export function ChessBoard({
                     <span className="square__coord square__coord--rank">{8 - row}</span>
                   )}
                   {piece && !(drag && drag.from === square) && (
-                    <span className={`piece piece--${piece.color}`} aria-hidden="true">
-                      {GLYPHS[piece.type]}
-                    </span>
+                    <PieceView color={piece.color} type={piece.type} />
                   )}
                 </div>
               )
@@ -225,15 +282,15 @@ export function ChessBoard({
 
         {drag && draggingPiece && (
           <span
-            className={`piece piece--${draggingPiece.color} piece--dragging`}
+            className="piece piece--dragging"
             style={{
               left: drag.x - (boardRef.current?.getBoundingClientRect().left ?? 0),
               top: drag.y - (boardRef.current?.getBoundingClientRect().top ?? 0),
-              fontSize: `${Math.round(((boardRef.current?.getBoundingClientRect().width ?? 480) / 8) * 0.82)}px`,
+              width: `${Math.round((boardRef.current?.getBoundingClientRect().width ?? 480) / 8)}px`,
+              height: `${Math.round((boardRef.current?.getBoundingClientRect().width ?? 480) / 8)}px`,
             }}
-            aria-hidden="true"
           >
-            {GLYPHS[draggingPiece.type]}
+            <PieceView color={draggingPiece.color} type={draggingPiece.type} className="piece--img-drag" />
           </span>
         )}
 
@@ -246,7 +303,7 @@ export function ChessBoard({
                   <button
                     key={piece}
                     type="button"
-                    className={`piece piece--${turn}`}
+                    className="promotion__choice"
                     onClick={() => {
                       onMove?.({
                         from: pendingPromotion.from,
@@ -257,7 +314,7 @@ export function ChessBoard({
                       setSelected(null)
                     }}
                   >
-                    {GLYPHS[piece]}
+                    <PieceView color={turn} type={piece} />
                   </button>
                 ))}
               </div>

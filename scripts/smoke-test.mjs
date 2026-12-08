@@ -63,14 +63,43 @@ async function main() {
   const trainerCards = await page.locator('article.card').count()
   record('Каталог тренажёров отрисован', trainerCards >= 4, `${trainerCards} карточек`)
 
-  const posters = await page.locator('.video-thumb img').count()
-  record('Каталог показывает превью видео', posters >= 1, `${posters} превью`)
+  const posters = await page.locator('.trainer-thumb img').count()
+  record('Каталог показывает скриншоты интерфейса', posters >= 4, `${posters} обложек`)
+
+  // Картинки должны быть своими, а не с i.ytimg.com: YouTube в России замедлен.
+  const externalCovers = await page.locator('img[src*="ytimg.com"]').count()
+  record(
+    'Обложки не зависят от YouTube',
+    externalCovers === 0,
+    externalCovers === 0 ? 'все картинки локальные' : `найдено ${externalCovers} внешних превью`,
+  )
+
+  const heroShotsCheck = await (async () => {
+    // Галерея живёт на главной — возвращаемся туда.
+    await page.goto(`${BASE_URL}/`, { waitUntil: 'domcontentloaded' })
+    await page.waitForSelector('.shot img', { timeout: 15000 })
+    const count = await page.locator('.shot img').count()
+    await page.goto(`${BASE_URL}/#/trainers`, { waitUntil: 'domcontentloaded' })
+    await page.waitForSelector('article.card', { timeout: 15000 })
+    return count
+  })()
+  record('На главной есть галерея интерфейсов', heroShotsCheck >= 4, `${heroShotsCheck} скриншотов`)
 
   await page.locator('article.card a.btn').first().click()
   await page.waitForTimeout(600)
   const hasPoster = await page.locator('.video--poster').count()
   const detailHasPrice = (await page.locator('.price').count()) > 0
   record('Страница тренажёра с видео и ценой', hasPoster > 0 && detailHasPrice)
+
+  // Наличие элемента ещё не значит, что он виден: у обложки однажды
+  // схлопнулась высота, и картинки не было. Проверяем реальные размеры.
+  const posterBox = await page.locator('.video--poster').first().boundingBox()
+  const galleryBox = await page.locator('.gallery__main').first().boundingBox()
+  record(
+    'Обложка видео и галерея видны (есть высота)',
+    (posterBox?.height ?? 0) > 100 && (galleryBox?.height ?? 0) > 100,
+    `обложка ${Math.round(posterBox?.height ?? 0)}px, галерея ${Math.round(galleryBox?.height ?? 0)}px`,
+  )
 
   // Плеер подключается только по клику — проверяем, что это работает.
   await page.locator('.video--poster').first().click()
@@ -132,6 +161,17 @@ async function main() {
   await page.waitForSelector('.board', { timeout: 20000 })
   const pieces = await page.locator('.board .piece').count()
   record('Доска отрисована в матче', pieces === 32, `${pieces} фигур`)
+
+  // Фигуры должны быть векторными картинками. Если SVG не загрузились,
+  // доска молча откатится к Unicode-символам — внешне это менее заметно,
+  // поэтому проверяем явно.
+  const pieceImages = await page.locator('.board img.piece--img').count()
+  const pieceGlyphs = await page.locator('.board .piece--glyph').count()
+  record(
+    'Фигуры — векторные SVG',
+    pieceImages === 32 && pieceGlyphs === 0,
+    `${pieceImages} SVG, ${pieceGlyphs} запасных символов`,
+  )
 
   const moveButtons = await page.locator('.moves__move').count()
   record('Запись партии построена', moveButtons > 10, `${moveButtons} ходов`)

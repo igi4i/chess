@@ -5,6 +5,7 @@ import { getTrainer } from '../data/trainers'
 import { formatDate, formatPrice } from '../lib/format'
 import { useCart } from '../lib/cart'
 import { VideoEmbed } from '../components/VideoEmbed'
+import { ScreenshotGallery } from '../components/ScreenshotGallery'
 import { NotFoundPage } from './NotFoundPage'
 
 export function TrainerPage() {
@@ -87,7 +88,10 @@ export function TrainerPage() {
 
       <section className="section">
         <div className="board-layout">
-          <VideoEmbed videos={trainer.videos} title="Видео о тренажёре" />
+          <ScreenshotGallery
+            screenshots={trainer.screenshots}
+            caption={`Интерфейс «${trainer.title}»`}
+          />
 
           <div>
             {trainer.description.map((paragraph, index) => (
@@ -108,6 +112,33 @@ export function TrainerPage() {
               {delivery.text}
             </p>
             <p className="dim">Возврат в течение {delivery.refundDays} дней, если программа не запустилась.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="board-layout">
+          <VideoEmbed
+            videos={trainer.videos}
+            title="Видео о тренажёре"
+            poster={trainer.screenshots[0]}
+            posterAlt={
+              trainer.videos.length > 0
+                ? 'Нажмите на обложку, чтобы посмотреть видеообзор'
+                : undefined
+            }
+          />
+
+          <div className="panel">
+            <h3 style={{ marginTop: 0 }}>Коротко о содержании</h3>
+            <ul className="checklist">
+              {trainer.features.slice(0, 5).map((feature) => (
+                <li key={feature}>{feature}</li>
+              ))}
+            </ul>
+            <Link className="btn btn--sm" to="/buy">
+              Способы покупки
+            </Link>
           </div>
         </div>
       </section>

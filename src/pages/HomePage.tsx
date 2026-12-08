@@ -5,6 +5,17 @@ import { getNewTrainers, trainers } from '../data/trainers'
 import { formatDate, formatPrice } from '../lib/format'
 import { useWorldChampionship, localizeName } from '../data/worldChampionship'
 import { VideoEmbed } from '../components/VideoEmbed'
+import { screenUrl } from '../lib/assets'
+
+/** Подборка скриншотов для главной: показываем продукт, а не только текст. */
+const heroShots = [
+  { file: 'debuts-main.jpg', alt: 'Доска и запись партии в тренажёре дебютов' },
+  { file: 'debuts-base.jpg', alt: 'База партий: статистика ходов' },
+  { file: 'analysis.jpg', alt: 'Анализ позиции движком' },
+  { file: 'results-table.jpg', alt: 'Таблица результатов и точности' },
+  { file: 'protocol.jpg', alt: 'Протокол партий из книг' },
+  { file: 'positions-topics.jpg', alt: 'Наборы позиций по темам' },
+]
 
 export function HomePage() {
   const newTrainers = getNewTrainers()
@@ -43,7 +54,11 @@ export function HomePage() {
 
         {newest && (
           <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
-            <VideoEmbed videos={newest.videos} showCaption={false} />
+            <VideoEmbed
+              videos={newest.videos}
+              showCaption={false}
+              poster={newest.screenshots[0]}
+            />
             <div style={{ padding: 20 }}>
               <span className="badge badge--accent">Новинка {newest.year}</span>
               <h3 style={{ marginTop: 10 }}>{newest.title}</h3>
@@ -57,6 +72,30 @@ export function HomePage() {
             </div>
           </div>
         )}
+      </section>
+
+      <section className="section">
+        <div className="section__head">
+          <div>
+            <h2 className="section__title">Как выглядят тренажёры</h2>
+            <p className="section__subtitle">
+              Скриншоты интерфейса: доска и разбор позиций, тесты на разряд, базы партий и отчёты о
+              качестве ходов
+            </p>
+          </div>
+          <Link className="btn btn--sm" to="/trainers">
+            Все тренажёры
+          </Link>
+        </div>
+
+        <div className="shots">
+          {heroShots.map((shot) => (
+            <figure className="shot" key={shot.file}>
+              <img src={screenUrl(shot.file)} alt={shot.alt} loading="lazy" />
+              <figcaption>{shot.alt}</figcaption>
+            </figure>
+          ))}
+        </div>
       </section>
 
       <section className="section">

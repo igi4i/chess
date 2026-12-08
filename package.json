@@ -10,6 +10,7 @@
     "preview": "vite preview --port 4173",
     "typecheck": "tsc -b --pretty",
     "fetch:wch": "node scripts/fetch-wch.mjs",
+    "fetch:assets": "node scripts/fetch-assets.mjs",
     "verify:wch": "node scripts/verify-wch.mjs",
     "test:smoke": "node scripts/smoke-test.mjs",
     "deploy": "node scripts/deploy-pages.mjs",

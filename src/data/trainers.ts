@@ -36,6 +36,12 @@ export interface Trainer {
   platforms: string[]
   languages: string[]
   videos: TrainerVideo[]
+  /**
+   * Скриншоты интерфейса — файлы из public/screens.
+   * Первый используется как обложка карточки. Скачиваются скриптом
+   * `node scripts/fetch-assets.mjs` со страницы заказчика.
+   */
+  screenshots: string[]
   /** Что входит в тренажёр. */
   features: string[]
   /** Состав поставки. */
@@ -68,6 +74,17 @@ export const trainers: Trainer[] = [
       { lang: 'ru', langLabel: 'Русский', youtubeId: 'HtaiAmmOsqY', title: 'Видеообзор тренажёра «Эдэон-Дебюты 2026»' },
       { lang: 'en', langLabel: 'English', youtubeId: '1VFWCUQSkGc', title: 'Watch the video in English' },
       { lang: 'pl', langLabel: 'Polski', youtubeId: 'iSCFrc9ehDg', title: 'Film w języku polskim' },
+    ],
+    screenshots: [
+      'debuts-main.jpg',
+      'debuts-base.jpg',
+      'debuts-game.jpg',
+      'debuts-start.jpg',
+      'debuts-panel.jpg',
+      'analysis.jpg',
+      'protocol.jpg',
+      'results-table.jpg',
+      'results-full.jpg',
     ],
     features: [
       'Разбор дебютных позиций с подсказками — вручную или автоматически с регулируемой скоростью',
@@ -123,6 +140,7 @@ export const trainers: Trainer[] = [
       },
       { lang: 'pl', langLabel: 'Polski', youtubeId: 'bwoVCJt4vls', title: 'Film o trenerze kombinacji' },
     ],
+    screenshots: ['kombi-main.jpg', 'kombi-player.jpg', 'positions-topics.jpg', 'results-table.jpg'],
     features: [
       '7 тематических наборов позиций с подменю',
       'Тест на разряд: от 2 юношеского до гроссмейстера',
@@ -162,6 +180,7 @@ export const trainers: Trainer[] = [
     videos: [
       { lang: 'ru', langLabel: 'Русский', youtubeId: 'HtaiAmmOsqY', title: 'Как работает оценка позиции по десяти разделам' },
     ],
+    screenshots: ['positions-topics.jpg', 'analysis.jpg', 'debuts-panel.jpg'],
     features: [
       'Оценка позиции по десяти разделам с пояснениями',
       'Подсчёт темпов развития',
@@ -190,6 +209,7 @@ export const trainers: Trainer[] = [
     platforms: ['Windows'],
     languages: ['русский', 'украинский', 'белорусский', 'польский', 'английский'],
     videos: [],
+    screenshots: ['protocol.jpg', 'debuts-base.jpg', 'results-full.jpg'],
     features: [
       '155 книг, 18 282 партии с комментариями',
       'Мгновенный поиск по индексу позиций',
@@ -216,6 +236,7 @@ export const trainers: Trainer[] = [
     platforms: ['Windows'],
     languages: ['русский', 'английский', 'польский'],
     videos: [],
+    screenshots: ['results-table.jpg', 'results-full.jpg', 'protocol.jpg'],
     features: [
       '206 284 партии игроков с рейтингом 2600+ (2016–2026)',
       'Партии всех чемпионов мира',

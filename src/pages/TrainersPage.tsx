@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { trainers } from '../data/trainers'
 import { formatDate, formatPrice } from '../lib/format'
+import { screenUrl } from '../lib/assets'
 import { useCart } from '../lib/cart'
 import { useState } from 'react'
 
@@ -32,21 +33,17 @@ export function TrainersPage() {
 
       <div className="grid grid--2">
         {trainers.map((trainer) => {
-          const video = trainer.videos.find((item) => item.youtubeId)
+          const cover = trainer.screenshots[0]
           return (
             <article className="card" key={trainer.id} style={{ padding: 0, overflow: 'hidden' }}>
-              {video ? (
-                // Постер вместо плеера: каталог не грузит iframe'ы YouTube,
-                // ролик запускается на странице тренажёра.
-                <div className="video-thumb">
-                  <img
-                    src={`https://i.ytimg.com/vi/${video.youtubeId}/hqdefault.jpg`}
-                    alt={`Превью видео: ${trainer.title}`}
-                    loading="lazy"
-                  />
-                  <span className="video__play" aria-hidden="true">
-                    ▶
-                  </span>
+              {cover ? (
+                // Обложка — скриншот интерфейса. Своя картинка вместо превью
+                // YouTube: ytimg в России часто не загружается.
+                <div className="trainer-thumb">
+                  <img src={screenUrl(cover)} alt={`Интерфейс: ${trainer.title}`} loading="lazy" />
+                  {trainer.videos.length > 0 && (
+                    <span className="trainer-thumb__badge">▶ видеообзор</span>
+                  )}
                 </div>
               ) : (
                 <div
@@ -59,7 +56,7 @@ export function TrainersPage() {
                     fontSize: '0.9rem',
                   }}
                 >
-                  Видео скоро появится
+                  Изображения скоро появятся
                 </div>
               )}
 

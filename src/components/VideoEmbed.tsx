@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { TrainerVideo } from '../data/trainers'
+import { screenUrl, youtubeThumb } from '../lib/assets'
 
 interface VideoEmbedProps {
   videos: TrainerVideo[]
@@ -7,25 +8,36 @@ interface VideoEmbedProps {
   title?: string
   /** Показывать подпись под плеером. */
   showCaption?: boolean
+  /** Локальная обложка (файл из public/screens). Важнее превью YouTube. */
+  poster?: string
+  /** Подпись к обложке, если она про другой экран. */
+  posterAlt?: string
 }
 
 /**
  * Встроенное видео: пользователь смотрит ролик прямо на сайте, не уходя на YouTube.
  *
- * Плеер подключается по клику — до этого показывается постер с кнопкой.
+ * Плеер подключается по клику — до этого показывается обложка с кнопкой.
  * Так страница не тянет тяжёлый iframe YouTube при загрузке (это заметно
  * и по скорости, и по приватности: до клика запросов к YouTube нет).
  *
- * Если ролик лежит на внешнем хостинге, который нельзя встроить
- * (например, Google Drive), показываем заметную ссылку.
+ * Обложка берётся из своих файлов. Если своего постера нет — с i.ytimg.com,
+ * но это резервный вариант: YouTube в России замедлен и превью может не прийти.
  */
-export function VideoEmbed({ videos, title, showCaption = true }: VideoEmbedProps) {
+export function VideoEmbed({
+  videos,
+  title,
+  showCaption = true,
+  poster,
+  posterAlt,
+}: VideoEmbedProps) {
   const [activeIndex, setActiveIndex] = useState(0)
   const [playing, setPlaying] = useState(false)
+  const [posterFailed, setPosterFailed] = useState(false)
 
   const active = videos[activeIndex]
 
-  // При переключении языка возвращаем постер.
+  // При переключении языка возвращаем обложку.
   useEffect(() => {
     setPlaying(false)
   }, [activeIndex])
@@ -39,6 +51,13 @@ export function VideoEmbed({ videos, title, showCaption = true }: VideoEmbedProp
   }
 
   if (!active) return null
+
+  // Приоритет: свой скриншот → превью YouTube.
+  const posterSrc = poster
+    ? screenUrl(poster)
+    : active.youtubeId
+      ? youtubeThumb(active.youtubeId)
+      : undefined
 
   return (
     <div>
@@ -76,10 +95,16 @@ export function VideoEmbed({ videos, title, showCaption = true }: VideoEmbedProp
             className="video video--poster"
             onClick={() => setPlaying(true)}
             aria-label={`Смотреть видео: ${active.title}`}
-            style={{
-              backgroundImage: `url("https://i.ytimg.com/vi/${active.youtubeId}/hqdefault.jpg")`,
-            }}
           >
+            {posterSrc && !posterFailed && (
+              <img
+                className="video__poster-img"
+                src={posterSrc}
+                alt=""
+                loading="lazy"
+                onError={() => setPosterFailed(true)}
+              />
+            )}
             <span className="video__overlay">
               <span className="video__play" aria-hidden="true">
                 ▶
@@ -104,7 +129,7 @@ export function VideoEmbed({ videos, title, showCaption = true }: VideoEmbedProp
 
       {showCaption && (
         <p className="dim" style={{ marginTop: 10 }}>
-          {active.title}
+          {posterAlt ?? active.title}
         </p>
       )}
     </div>

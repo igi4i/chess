@@ -617,9 +617,16 @@ hr {
 
 /* ------------------------------ видео ----------------------------------- */
 
+/*
+ * Плеер и его обложка.
+ * Высоту задаём через aspect-ratio, а не через padding-top: у обложки
+ * (кнопки) padding обнулён, и старый трюк с padding-top давал нулевую высоту —
+ * картинка просто не была видна.
+ */
 .video {
   position: relative;
-  padding-top: 56.25%;
+  width: 100%;
+  aspect-ratio: 16 / 9;
   border-radius: var(--radius);
   overflow: hidden;
   background: #000;
@@ -634,30 +641,42 @@ hr {
   border: 0;
 }
 
-/* Плеер подключается по клику: до этого показываем постер, чтобы страница
+/* Плеер подключается по клику: до этого показываем обложку, чтобы страница
    не грузила iframe YouTube заранее. */
 .video--poster {
   display: block;
+  position: relative;
   width: 100%;
+  aspect-ratio: 16 / 9;
   padding: 0;
   border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
   cursor: pointer;
-  background-color: #0b0f16;
-  background-size: cover;
-  background-position: center;
-  position: relative;
+  background: linear-gradient(145deg, #1b2434, #0b0f16);
+}
+
+.video__poster-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
 }
 
 .video--poster::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(10, 14, 22, 0.1), rgba(10, 14, 22, 0.55));
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(10, 14, 22, 0.05), rgba(10, 14, 22, 0.6));
 }
 
 .video__overlay {
   position: absolute;
   inset: 0;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -723,6 +742,176 @@ hr {
 
 .card--link:hover .video-thumb .video__play {
   transform: scale(1.08);
+}
+
+/* ------------------------- скриншоты интерфейса -------------------------- */
+
+/* Обложка карточки в каталоге: скриншот тренажёра. */
+.trainer-thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: linear-gradient(145deg, #1b2434, #0b0f16);
+  border-bottom: 1px solid var(--border);
+}
+
+.trainer-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.35s ease;
+}
+
+.card--link:hover .trainer-thumb img {
+  transform: scale(1.04);
+}
+
+.trainer-thumb__badge {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 2;
+  background: rgba(10, 14, 22, 0.82);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+}
+
+/* Галерея скриншотов на странице тренажёра. */
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gallery__main {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--bg);
+  cursor: zoom-in;
+  padding: 0;
+}
+
+.gallery__main img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #0b0f16;
+}
+
+.gallery__thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 8px;
+}
+
+.gallery__thumb {
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--bg);
+  cursor: pointer;
+  aspect-ratio: 16 / 10;
+}
+
+.gallery__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.gallery__thumb--active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent) inset;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(6, 9, 14, 0.94);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  cursor: zoom-out;
+}
+
+.lightbox img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+}
+
+.lightbox__close {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  font-size: 1.4rem;
+  line-height: 1;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+
+.lightbox__caption {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* Подборка скриншотов на главной странице. */
+.shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.shot {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.shot:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
+  background: #0b0f16;
+}
+
+.shot figcaption {
+  padding: 10px 14px;
+  font-size: 0.86rem;
+  color: var(--text-muted);
 }
 
 .video-tabs {
@@ -814,6 +1003,7 @@ hr {
   border-radius: 50%;
   background: rgba(20, 30, 20, 0.32);
   position: absolute;
+  z-index: 1;
 }
 
 .square--capture::after {
@@ -823,6 +1013,7 @@ hr {
   border-radius: 50%;
   border: 5px solid rgba(20, 30, 20, 0.28);
   position: absolute;
+  z-index: 1;
 }
 
 .square__coord {
@@ -831,6 +1022,7 @@ hr {
   font-weight: 700;
   color: rgba(0, 0, 0, 0.45);
   pointer-events: none;
+  z-index: 3;
 }
 
 .square--dark .square__coord {
@@ -848,19 +1040,33 @@ hr {
 }
 
 .piece {
-  font-size: min(7.6vw, 46px);
-  line-height: 1;
-  cursor: grab;
+  position: relative;
+  z-index: 2;
   pointer-events: none;
-  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
-.piece--w {
+/* Векторная фигура: масштабируется по клетке, лёгкая тень для объёма. */
+.piece--img {
+  width: 90%;
+  height: 90%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.3));
+}
+
+/* Запасной вариант, если SVG недоступен: Unicode-символ. */
+.piece--glyph {
+  font-size: min(7.6vw, 46px);
+  line-height: 1;
+}
+
+.piece--glyph.piece--w {
   color: #ffffff;
   -webkit-text-stroke: 1.4px #2b2b2b;
 }
 
-.piece--b {
+.piece--glyph.piece--b {
   color: #2b2b2b;
   -webkit-text-stroke: 1.2px #0d0d0d;
 }
@@ -868,8 +1074,16 @@ hr {
 .piece--dragging {
   position: absolute;
   z-index: 20;
+  display: grid;
+  place-items: center;
   pointer-events: none;
   transform: translate(-50%, -50%);
+}
+
+.piece--dragging .piece--img {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
 }
 
 .board--flipping {
@@ -899,15 +1113,26 @@ hr {
   margin-top: 10px;
 }
 
-.promotion__choices button {
-  font-size: 2rem;
-  line-height: 1;
-  width: 56px;
-  height: 56px;
+.promotion__choice {
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   background: var(--board-light);
   cursor: pointer;
+  padding: 4px;
+}
+
+.promotion__choice:hover {
+  border-color: var(--accent);
+}
+
+.promotion__choice .piece {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 /* --------------------------- запись партии ------------------------------ */
