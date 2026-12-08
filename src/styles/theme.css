@@ -1,0 +1,43 @@
+/* =========================================================================
+   Дизайн-система прототипа.
+   Токены (цвет, тени, радиусы) вынесены в :root — при миграции на
+   Tailwind/CSS-модули значения переносятся один в один.
+   ========================================================================= */
+
+:root {
+  --bg: #0f1420;
+  --bg-soft: #161d2c;
+  --surface: #1c2433;
+  --surface-2: #232d40;
+  --border: #2f3b52;
+
+  --text: #eef2f8;
+  --text-muted: #a8b4c8;
+  --text-dim: #7d8aa0;
+
+  --accent: #d9a13b;
+  --accent-soft: #f0cf8f;
+  --accent-ink: #241a05;
+  --success: #4ec98a;
+  --danger: #f0736a;
+  --info: #6aa8f0;
+
+  --board-light: #eeeed2;
+  --board-dark: #6f8f51;
+  --board-light-active: #f6f6a8;
+  --board-dark-active: #b9c96a;
+
+  --radius-sm: 6px;
+  --radius: 12px;
+  --radius-lg: 18px;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.45);
+
+  --container: 1200px;
+  --header-height: 64px;
+
+  --font: 'Segoe UI', 'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Cascadia Mono', 'JetBrains Mono', Consolas, 'Courier New', monospace;
+}
