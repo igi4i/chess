@@ -32,3 +32,7 @@ id_rsa*
 
 # Архивы сборки (создаются командой npm run pack)
 *.zip
+
+# Комплект для передачи владельцу Telegram-канала — собирается скриптом
+# scripts/make-telegram-package.mjs, в репозитории не нужен
+telegram-handoff/

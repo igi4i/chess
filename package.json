@@ -11,6 +11,8 @@
     "typecheck": "tsc -b --pretty",
     "fetch:wch": "node scripts/fetch-wch.mjs",
     "fetch:assets": "node scripts/fetch-assets.mjs",
+    "make:brand": "node scripts/make-brand.mjs",
+    "make:telegram": "node scripts/make-telegram-package.mjs",
     "verify:wch": "node scripts/verify-wch.mjs",
     "test:smoke": "node scripts/smoke-test.mjs",
     "deploy": "node scripts/deploy-pages.mjs",
