@@ -154,8 +154,8 @@ export function BuyPage() {
 
       {shop.enabled && (
       <div className="note">
-        Режим оплаты: <strong>{payment.mode}</strong>. Заказчик подтверждает цены и состав перед
-        публикацией — сейчас в каталоге демонстрационные значения. Все вопросы:{' '}
+        Режим оплаты: <strong>{payment.mode}</strong>. Цена согласована с автором: 6 000 ₽ за
+        тренажёр (для России); названия и состав уточняются перед публикацией. Все вопросы:{' '}
         <a href={`mailto:${contacts.email}`}>{contacts.email}</a>, Telegram {contacts.telegram}.{' '}
         {site.author}.
       </div>
