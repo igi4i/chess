@@ -23,7 +23,7 @@ export const news: NewsItem[] = [
     title: 'Вышел «Эдэон-Дебюты 2026» с движком Stockfish 19',
     text:
       'Опубликована новая версия тренажёра по всем дебютам. Внутри — обновлённый движок, тесты на разряд, игра против Stockfish и супербаза из 155 книг. Видеообзоры вышли на русском, английском и польском языках.',
-    trainerSlug: 'edon-debuty-2026',
+    trainerSlug: 'edeon-debuty-2026',
     kind: 'release',
     isNew: true,
   },
@@ -33,7 +33,7 @@ export const news: NewsItem[] = [
     title: 'Новый тренажёр комбинационной игры по шахматам',
     text:
       'Вышел умный тренажёр позиций: тактические темы, график баллов, озвучивание комментариев и анализ собственных партий с отчётом о качестве ходов.',
-    trainerSlug: 'edon-kombi-2026',
+    trainerSlug: 'edeon-kombi-2026',
     kind: 'release',
     isNew: true,
   },
@@ -50,7 +50,7 @@ export const news: NewsItem[] = [
     date: '2025-11-12',
     title: 'Обновление «Эдэон-Позиции»',
     text: 'Добавлены задания на выбор плана и сравнение классической оценки с оценкой движка.',
-    trainerSlug: 'edon-pozicii',
+    trainerSlug: 'edeon-pozicii',
     kind: 'update',
   },
   {

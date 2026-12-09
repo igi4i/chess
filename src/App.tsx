@@ -1,6 +1,7 @@
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { shop } from './config'
 import { Layout } from './components/Layout'
+import { legacyTrainerSlugs } from './data/trainers'
 import { HomePage } from './pages/HomePage'
 import { TrainersPage } from './pages/TrainersPage'
 import { TrainerPage } from './pages/TrainerPage'
@@ -25,6 +26,15 @@ export function App() {
         <Route element={<Layout />}>
           <Route index element={<HomePage />} />
           <Route path="trainers" element={<TrainersPage />} />
+          {/*
+           * Старые адреса тренажёров (edon-…) переадресуем на новые (edeon-…):
+           * эти ссылки уже разошлись по постам канала. `replace` нужен, чтобы
+           * в истории браузера оставался один адрес, а кнопка «Назад» не
+           * возвращала пользователя на переадресацию.
+           */}
+          {Object.entries(legacyTrainerSlugs).map(([from, to]) => (
+            <Route key={from} path={`trainers/${from}`} element={<Navigate to={`/trainers/${to}`} replace />} />
+          ))}
           <Route path="trainers/:slug" element={<TrainerPage />} />
           <Route path="world-championship" element={<WorldChampionshipPage />} />
           <Route path="world-championship/:slug" element={<MatchPage />} />

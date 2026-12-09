@@ -348,6 +348,17 @@ async function main() {
   const communityBlocks = await page.getByText('Сообщество в Telegram').count()
   record('Блок сообщества отрисован', communityBlocks > 0)
 
+  // Шахматный сайт не должен вести на аккаунт шашечной линейки:
+  // контакт — только личный Telegram автора.
+  const personalTelegram = await page.locator('a[href*="t.me/vasnaum1959"]').count()
+  const checkersTelegram = await page.locator('a[href*="edeonshashki"]').count()
+  const contactsText = await page.locator('body').innerText()
+  record(
+    'Контакты ведут на личный Telegram автора',
+    personalTelegram >= 1 && checkersTelegram === 0 && !contactsText.includes('edeonshashki'),
+    `ссылок на @vasnaum1959: ${personalTelegram}`,
+  )
+
   /*
    * Превью ссылки. Telegram и WhatsApp берут картинку из og:image —
    * если файл недоступен, в чате будет пустая карточка вместо превью.
@@ -382,6 +393,19 @@ async function main() {
   record('Превью ссылки для Telegram готово', ogOk, ogDetail)
 
   await page.screenshot({ path: `${SHOTS}/12-contacts.png`, fullPage: true })
+
+  /* --------------- Старые адреса тренажёров (edon → edeon) --------------- */
+  // Ссылки со старым написанием разошлись по постам канала, поэтому такие
+  // адреса должны переадресовываться на новые, а не отдавать «не найдено».
+  await page.goto(`${BASE_URL}/#/trainers/edon-debuty-2026`, { waitUntil: 'domcontentloaded' })
+  await page.waitForTimeout(700)
+  const legacyUrl = page.url().split('#')[1] ?? page.url()
+  const legacyBody = await page.locator('body').innerText()
+  record(
+    'Старый адрес edon переадресован на edeon',
+    legacyUrl === '/trainers/edeon-debuty-2026' && legacyBody.includes('Эдэон-Дебюты 2026'),
+    legacyUrl,
+  )
 
   /* ------------------------- Мобильная вёрстка --------------------------- */
   await page.setViewportSize({ width: 390, height: 844 })

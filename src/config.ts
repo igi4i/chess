@@ -26,9 +26,14 @@ export const site = {
 export const contacts = {
   email: 'vasily.naumik@gmail.com',
 
-  /** Личный аккаунт автора — для покупки и вопросов напрямую. */
-  telegram: '@edeonshashki',
-  telegramUrl: 'https://t.me/edeonshashki',
+  /**
+   * Личный аккаунт автора — для покупки и вопросов напрямую.
+   *
+   * Важно: здесь именно личный Telegram. Шахматный сайт не должен вести
+   * на аккаунт шашечной линейки — это разные аудитории.
+   */
+  telegram: '@vasnaum1959',
+  telegramUrl: 'https://t.me/vasnaum1959',
 
   /** Канал с новостями и разборами. Пусто — блок скрыт. */
   channel: '',

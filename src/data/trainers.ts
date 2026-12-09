@@ -54,7 +54,7 @@ export interface Trainer {
 export const trainers: Trainer[] = [
   {
     id: 'debuts-2026',
-    slug: 'edon-debuty-2026',
+    slug: 'edeon-debuty-2026',
     title: 'Эдэон-Дебюты 2026',
     subtitle: 'Тренажёр по всем шахматным дебютам с движком Stockfish 19',
     summary:
@@ -115,7 +115,7 @@ export const trainers: Trainer[] = [
   },
   {
     id: 'kombi-2026',
-    slug: 'edon-kombi-2026',
+    slug: 'edeon-kombi-2026',
     title: 'Эдэон-Комби 2026',
     subtitle: 'Умный тренажёр комбинационной игры',
     summary:
@@ -162,7 +162,7 @@ export const trainers: Trainer[] = [
   },
   {
     id: 'positions',
-    slug: 'edon-pozicii',
+    slug: 'edeon-pozicii',
     title: 'Эдэон-Позиции',
     subtitle: 'Тренер позиционной игры',
     summary:
@@ -247,6 +247,20 @@ export const trainers: Trainer[] = [
     requirements: ['Установленный тренажёр «Эдэон-Дебюты»', '4 ГБ свободного места'],
   },
 ]
+
+/**
+ * Старые адреса тренажёров: до 2026 года в слагах было «edon», затем
+ * написание привели к названию линейки — «edeon».
+ *
+ * Ссылки со старыми адресами уже разошлись по постам в Telegram-канале
+ * и по закладкам, поэтому их нельзя отдавать как «страница не найдена»:
+ * маршруты в `src/App.tsx` переадресуют такие адреса на новые.
+ */
+export const legacyTrainerSlugs: Record<string, string> = {
+  'edon-debuty-2026': 'edeon-debuty-2026',
+  'edon-kombi-2026': 'edeon-kombi-2026',
+  'edon-pozicii': 'edeon-pozicii',
+}
 
 export function getTrainer(slug: string): Trainer | undefined {
   return trainers.find((trainer) => trainer.slug === slug)
