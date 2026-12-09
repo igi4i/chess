@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { contacts, delivery, payment, site } from '../config'
+import { contacts, delivery, payment, shop, site } from '../config'
 import { trainers } from '../data/trainers'
 import { formatPrice } from '../lib/format'
 import { useCart } from '../lib/cart'
@@ -23,13 +23,14 @@ export function BuyPage() {
         <div>
           <h1 style={{ marginBottom: 6 }}>Купить тренажёр</h1>
           <p className="section__subtitle">
-            Два способа: оформить заказ на сайте с оплатой картой или договориться напрямую с автором —
-            кому как удобнее.
+            {shop.enabled
+              ? 'Два способа: оформить заказ на сайте с оплатой картой или договориться напрямую с автором — кому как удобнее.'
+              : 'Напишите автору: он ответит, поможет выбрать тренажёр и расскажет, как оплатить.'}
           </p>
         </div>
       </div>
 
-      {payment.mode === 'demo' && (
+      {shop.enabled && payment.mode === 'demo' && (
         <div className="alert alert--info">
           <strong>{MODE_LABEL.demo}.</strong> Прототип: заказ оформляется по-настоящему, а платёж
           эмулируется. Для приёма денег подключается ЮKassa или Stripe — режим задаётся переменной
@@ -37,7 +38,8 @@ export function BuyPage() {
         </div>
       )}
 
-      <div className="grid grid--2">
+      <div className={shop.enabled ? 'grid grid--2' : 'grid'}>
+        {shop.enabled && (
         <div className="panel">
           <span className="badge badge--accent">Способ 1</span>
           <h2 style={{ fontSize: '1.4rem', marginTop: 12 }}>Оплата картой на сайте</h2>
@@ -53,9 +55,10 @@ export function BuyPage() {
           </ul>
           <p className="dim">{delivery.text}</p>
         </div>
+        )}
 
         <div className="panel">
-          <span className="badge">Способ 2</span>
+          {shop.enabled && <span className="badge">Способ 2</span>}
           <h2 style={{ fontSize: '1.4rem', marginTop: 12 }}>Напрямую автору</h2>
           <p className="muted">
             Если удобнее оплатить переводом, задать вопрос до покупки или нужен счёт для организации —
@@ -85,11 +88,15 @@ export function BuyPage() {
         <div className="section__head">
           <div>
             <h2 className="section__title">Что можно купить</h2>
-            <p className="section__subtitle">Добавьте нужное в корзину — или напишите автору</p>
+            <p className="section__subtitle">
+              {shop.enabled ? 'Добавьте нужное в корзину — или напишите автору' : 'Чтобы купить, напишите автору'}
+            </p>
           </div>
-          <Link className="btn btn--sm" to="/cart">
-            Перейти в корзину
-          </Link>
+          {shop.enabled && (
+            <Link className="btn btn--sm" to="/cart">
+              Перейти в корзину
+            </Link>
+          )}
         </div>
 
         <table className="table">
@@ -99,7 +106,7 @@ export function BuyPage() {
               <th>Что внутри</th>
               <th>Платформы</th>
               <th style={{ textAlign: 'right' }}>Цена</th>
-              <th />
+              {shop.enabled && <th />}
             </tr>
           </thead>
           <tbody>
@@ -121,6 +128,7 @@ export function BuyPage() {
                   {formatPrice(trainer.price)}
                   {trainer.oldPrice && <span className="price--old">{formatPrice(trainer.oldPrice)}</span>}
                 </td>
+                {shop.enabled && (
                 <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
                   <button
                     className="btn btn--sm btn--primary"
@@ -137,18 +145,21 @@ export function BuyPage() {
                     В корзину
                   </button>
                 </td>
+                )}
               </tr>
             ))}
           </tbody>
         </table>
       </section>
 
+      {shop.enabled && (
       <div className="note">
         Режим оплаты: <strong>{payment.mode}</strong>. Заказчик подтверждает цены и состав перед
         публикацией — сейчас в каталоге демонстрационные значения. Все вопросы:{' '}
         <a href={`mailto:${contacts.email}`}>{contacts.email}</a>, Telegram {contacts.telegram}.{' '}
         {site.author}.
       </div>
+      )}
     </>
   )
 }

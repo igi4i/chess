@@ -38,6 +38,7 @@ async function main() {
 
   const browser = await chromium.launch()
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
+  page.setDefaultTimeout(30000)
 
   page.on('console', (message) => {
     if (message.type() === 'error') consoleErrors.push(message.text())
@@ -111,6 +112,19 @@ async function main() {
   await page.screenshot({ path: `${SHOTS}/02-trainer.png`, fullPage: true })
 
   /* --------------------- 3. Покупка: корзина и заказ --------------------- */
+  // Магазин включается сборкой с VITE_SHOP_ENABLED=true. Без него кнопки
+  // «Купить сейчас» нет, а корзина переадресует на страницу «Купить».
+  const shopEnabled = (await page.getByRole('button', { name: 'Купить сейчас' }).count()) > 0
+  if (!shopEnabled) {
+    const writeAuthor = await page.getByRole('link', { name: 'Написать автору' }).count()
+    record('Магазин выключен: есть «Написать автору»', writeAuthor > 0)
+    await page.goto(`${BASE_URL}/#/cart`, { waitUntil: 'domcontentloaded' })
+    await page.waitForTimeout(300)
+    record('Магазин выключен: /cart ведёт на «Купить»', page.url().endsWith('#/buy'), page.url())
+    const cartLink = await page.locator('.nav__cart').count()
+    record('Магазин выключен: корзины нет в меню', cartLink === 0)
+    await page.screenshot({ path: `${SHOTS}/03-buy.png`, fullPage: true })
+  } else {
   await page.getByRole('button', { name: 'Купить сейчас' }).click()
   await page.waitForTimeout(400)
 
@@ -136,6 +150,7 @@ async function main() {
   const orderAlert = await page.locator('.alert--success').first().innerText().catch(() => '')
   record('Заказ оформляется (демо-оплата)', /Заказ оформлен/.test(orderAlert), orderAlert.slice(0, 80))
   await page.screenshot({ path: `${SHOTS}/04-order.png`, fullPage: true })
+  }
 
   /* ------------------- 4. Матчи на первенство мира ----------------------- */
   await page.goto(`${BASE_URL}/#/world-championship`, { waitUntil: 'domcontentloaded' })

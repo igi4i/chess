@@ -3,6 +3,7 @@ import { trainers } from '../data/trainers'
 import { formatDate, formatPrice } from '../lib/format'
 import { screenUrl } from '../lib/assets'
 import { useCart } from '../lib/cart'
+import { shop } from '../config'
 import { useState } from 'react'
 
 export function TrainersPage() {
@@ -87,21 +88,27 @@ export function TrainersPage() {
                     <Link className="btn btn--sm" to={`/trainers/${trainer.slug}`}>
                       Подробнее
                     </Link>
-                    <button
-                      type="button"
-                      className="btn btn--primary btn--sm"
-                      onClick={() => {
-                        add({
-                          trainerId: trainer.id,
-                          slug: trainer.slug,
-                          title: trainer.title,
-                          price: trainer.price,
-                        })
-                        setAdded(trainer.title)
-                      }}
-                    >
-                      В корзину
-                    </button>
+                    {shop.enabled ? (
+                      <button
+                        type="button"
+                        className="btn btn--primary btn--sm"
+                        onClick={() => {
+                          add({
+                            trainerId: trainer.id,
+                            slug: trainer.slug,
+                            title: trainer.title,
+                            price: trainer.price,
+                          })
+                          setAdded(trainer.title)
+                        }}
+                      >
+                        В корзину
+                      </button>
+                    ) : (
+                      <Link className="btn btn--primary btn--sm" to="/buy">
+                        Купить
+                      </Link>
+                    )}
                   </div>
                 </div>
               </div>

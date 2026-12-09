@@ -64,6 +64,19 @@ export const hasCommunity = contacts.channel.length > 0 || contacts.chat.length 
  */
 export type PaymentMode = 'demo' | 'yookassa' | 'stripe'
 
+/**
+ * Магазин на сайте: корзина, оформление заказа, кнопки «В корзину» и «Купить сейчас».
+ *
+ * Пока приём платежей не подключён, магазин выключен: кнопки покупки ведут
+ * к контактам автора, а /cart и /checkout переадресуют на страницу «Купить».
+ * Иначе посетитель боевого сайта увидел бы «Заказ оформлен» без реальной оплаты.
+ *
+ * Включается при сборке: VITE_SHOP_ENABLED=true (например, для показа прототипа).
+ */
+export const shop = {
+  enabled: import.meta.env.VITE_SHOP_ENABLED === 'true',
+} as const
+
 export const payment = {
   mode: (import.meta.env.VITE_PAYMENT_MODE as PaymentMode | undefined) ?? 'demo',
 

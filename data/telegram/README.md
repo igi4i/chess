@@ -103,7 +103,7 @@
 💡 короткие разборы — по одной идее за раз, без воды.
 
 Написать лично: @edeonshashki
-Сайт с тренажёрами: https://igi4i.github.io/chess/
+Сайт с тренажёрами: https://edeon.games/
 
 Под каждым постом можно обсудить — нажмите «Обсудить».
 ```
@@ -128,7 +128,7 @@
 
 Программа не требует интернета: движок и базы лежат на вашем компьютере.
 
-Видеообзор — на сайте: https://igi4i.github.io/chess/#/trainers/edon-debuty-2026
+Видеообзор — на сайте: https://edeon.games/#/trainers/edon-debuty-2026
 ```
 
 ### Пост 3 — как заниматься
@@ -160,7 +160,7 @@
 Любую партию можно пройти ходом за ходом на доске, посмотреть дебют
 и скачать PGN себе:
 
-https://igi4i.github.io/chess/#/world-championship
+https://edeon.games/#/world-championship
 
 Удобно разбирать с учениками: открываете матч, листаете партии, комментируете.
 ```
@@ -180,7 +180,7 @@ https://igi4i.github.io/chess/#/world-championship
 
 Ничего скачивать не нужно, всё работает в браузере:
 
-https://igi4i.github.io/chess/#/engine-play
+https://edeon.games/#/engine-play
 ```
 
 ### Пост 6 — опрос для вовлечения

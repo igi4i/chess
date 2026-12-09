@@ -25,7 +25,7 @@ const ROOT = resolve(HERE, '..')
 const OUT = join(ROOT, 'telegram-handoff')
 const TEXTS = join(OUT, 'texts')
 
-const SITE_URL = 'https://igi4i.github.io/chess/'
+const SITE_URL = 'https://edeon.games/'
 const AUTHOR_TELEGRAM = '@edeonshashki'
 const AUTHOR_EMAIL = 'vasily.naumik@gmail.com'
 

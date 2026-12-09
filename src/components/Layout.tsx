@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { contacts, site } from '../config'
+import { contacts, shop, site } from '../config'
 import { useCart, useCartSync } from '../lib/cart'
 
 const NAV = [
@@ -60,13 +60,15 @@ export function Layout() {
                 {item.label}
               </NavLink>
             ))}
-            <NavLink
-              to="/cart"
-              className={({ isActive }) => `nav__link nav__cart ${isActive ? 'nav__link--active' : ''}`}
-            >
-              🛒 Корзина
-              {count > 0 && <span className="nav__badge">{count}</span>}
-            </NavLink>
+            {shop.enabled && (
+              <NavLink
+                to="/cart"
+                className={({ isActive }) => `nav__link nav__cart ${isActive ? 'nav__link--active' : ''}`}
+              >
+                🛒 Корзина
+                {count > 0 && <span className="nav__badge">{count}</span>}
+              </NavLink>
+            )}
           </nav>
         </div>
       </header>

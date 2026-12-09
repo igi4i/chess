@@ -1,4 +1,5 @@
-import { HashRouter, Route, Routes } from 'react-router-dom'
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { shop } from './config'
 import { Layout } from './components/Layout'
 import { HomePage } from './pages/HomePage'
 import { TrainersPage } from './pages/TrainersPage'
@@ -29,8 +30,8 @@ export function App() {
           <Route path="world-championship/:slug" element={<MatchPage />} />
           <Route path="engine-play" element={<EnginePlayPage />} />
           <Route path="buy" element={<BuyPage />} />
-          <Route path="cart" element={<CartPage />} />
-          <Route path="checkout" element={<CheckoutPage />} />
+          <Route path="cart" element={shop.enabled ? <CartPage /> : <Navigate to="/buy" replace />} />
+          <Route path="checkout" element={shop.enabled ? <CheckoutPage /> : <Navigate to="/buy" replace />} />
           <Route path="contacts" element={<ContactsPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
