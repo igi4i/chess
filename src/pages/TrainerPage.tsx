@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { contacts, delivery, site } from '../config'
+import { contacts, delivery, shop, site } from '../config'
 import { getTrainer } from '../data/trainers'
 import { formatDate, formatPrice } from '../lib/format'
 import { useCart } from '../lib/cart'
@@ -55,19 +55,21 @@ export function TrainerPage() {
             Бессрочная лицензия. Обновления версии — бесплатно.
           </p>
           <div className="stack" style={{ marginTop: 14 }}>
-            <button
-              type="button"
-              className="btn btn--primary btn--block"
-              onClick={() => {
-                add(purchaseLine)
-                setAdded(true)
-                setShowBuyPanel(true)
-              }}
-            >
-              Купить сейчас
-            </button>
+            {shop.enabled && (
+              <button
+                type="button"
+                className="btn btn--primary btn--block"
+                onClick={() => {
+                  add(purchaseLine)
+                  setAdded(true)
+                  setShowBuyPanel(true)
+                }}
+              >
+                Купить сейчас
+              </button>
+            )}
             <a
-              className="btn btn--block"
+              className={shop.enabled ? 'btn btn--block' : 'btn btn--primary btn--block'}
               href={`mailto:${contacts.email}?subject=${encodeURIComponent(
                 `${contacts.emailSubject}: ${trainer.title}`,
               )}&body=${encodeURIComponent(letter)}`}
